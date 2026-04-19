@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "YwPVDIb60HpGdI33nGma6"
+uri = "file://artifacts/barbermetrics/assets/images/icon.png"
+type = "image"
+title = "generated_image"

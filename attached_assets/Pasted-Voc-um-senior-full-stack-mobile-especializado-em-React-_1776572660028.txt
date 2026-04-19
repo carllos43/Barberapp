@@ -1,0 +1,89 @@
+Você é um senior full-stack mobile especializado em React Native + Expo + Supabase. Crie do zero o aplicativo **BarberMetrics** – um app pessoal de controle total para um único barbeiro (só o dono vai usar).
+
+Tecnologias obrigatórias (use as versões mais recentes):
+- React Native + Expo SDK 52+
+- TypeScript (strict mode)
+- Supabase (Realtime + sincronização)
+- expo-task-manager + expo-notifications (cronômetro em background com tela desligada)
+- expo-print + pdf-lib (PDF A4)
+- @supabase/supabase-js
+- NativeWind + Tailwind
+- React Navigation v6 (Tab + Stack + Modal)
+- gorhom/bottom-sheet + react-native-gesture-handler
+- lucide-react-native para ícones
+- date-fns + expo-sqlite (para offline first)
+- expo-local-authentication (para Face ID opcional)
+
+Configuração Supabase (use EXATAMENTE):
+const SUPABASE_URL = "https://sxxssscassqlwxuelhic.supabase.co"
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN4eHNzc2Nhc3NxbHd4dWVsaGljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYzOTA0ODIsImV4cCI6MjA5MTk2NjQ4Mn0._SUXlNTDdYG3E9DlqHadppWurDuC7OmXnlh8A9xEOMQ"
+
+Primeiro gere o SCRIPT SQL completo para criar as tabelas:
+
+- services (id, name, price, cost, duration_minutes, is_active)
+- attendances (id, created_at, start_time, end_time, service_id, custom_service_name, value, profit, client_name, status, worked_minutes, paused_minutes, pause_reason)
+- daily_goals (date, target_amount)
+- fixed_expenses (id, name, amount, due_date, is_recurring)
+- variable_expenses (id, date, name, amount, category)
+- time_records (id, date, worked_hours, paused_hours, hourly_rate, total_earnings, debt_balance)
+
+Fluxo do CRONÔMETRO (100% funcional):
+- Cronômetro gigante central.
+- Botões: INICIAR (verde), PAUSAR (amarelo), RETOMAR, FINALIZAR (vermelho).
+- Ao pausar: abre seleção rápida de motivo (“Cliente atrasou”, “Banheiro”, “Sem energia”, “Outro”).
+- Continua rodando em background + notificação persistente (mostra tempo trabalhado + pausado).
+- Ao FINALIZAR (tela ou notificação): abre Bottom Sheet com:
+  • Lista de serviços cadastrados
+  • “Outro serviço” + campo personalizado
+  • Valor cobrado (editável)
+  • Nome do cliente (opcional, campo simples)
+  • Botão grande “✅ Confirmar e Salvar”
+
+Aba “Horas” (dedicada e completa):
+- Tabs: Hoje | Semana | Mês
+- Cards: Horas trabalhadas (verde), Horas paradas (amarelo), Valor da hora real, Total ganho
+- Gráfico de barras (trabalhado × parado)
+- Cálculo automático de dívidas: soma contas fixas + variáveis pendentes
+- Mensagem clara: “Para quitar tudo e ficar tranquilo você precisa fazer mais R$ XXX (equivalente a X horas extras)”
+
+Aba Despesas:
+- Contas Fixas (com recorrência)
+- Despesas Variáveis (cadastro rápido)
+- Total de despesas do período e lucro real (faturamento - despesas)
+
+Aba Relatórios:
+- Tabs: Hoje | Semana | Mês
+- Resumo financeiro + resumo de horas
+- Tabela estilo extrato bancário
+- Gráficos
+- Botão “Gerar PDF” → PDF A4 bonito com:
+  • Faturamento, horas trabalhadas/paradas, valor da hora
+  • Contas fixas + variáveis
+  • “Quanto falta pra quitar e ficar tranquilo”
+  • Cabeçalho “Relatório Pessoal — Ge BarberMetrics”
+
+Configurações (aba simples):
+- Meta diária padrão
+- Taxa horária mínima
+- Toggle “Ativar Face ID / Biometria” (opcional – liga/desliga)
+- PIN de 4 dígitos (fallback se Face ID desativado)
+- Backup manual
+- Tema (só escuro por enquanto)
+
+Requisitos gerais (tudo 100% funcional):
+- Offline First total (funciona sem internet, sincroniza quando voltar online)
+- Realtime quando online (Supabase subscriptions)
+- Cálculos automáticos de lucro real, valor da hora, dívidas e horas extras necessárias
+- Tema escuro premium (#0F0F0F fundo, lime-green #A3E635, gold #FACC15)
+- Design limpo e rápido como app pago
+- Sem aba de Clientes (removida completamente)
+- Código organizado por pastas: /app, /screens, /components, /lib, /hooks, /supabase, /utils, /offline
+- app.json completo com todas as permissões necessárias
+- Comente as partes críticas (background task, offline sync, Face ID, cálculo de dívidas, PDF)
+
+Gere o projeto completo e funcional:
+1. Script SQL completo primeiro
+2. Depois todo o código React Native organizado por pasta (blocos separados)
+3. Instruções finais de como rodar
+
+Quero o app completo, bonito, rápido, intuitivo e focado 100% no uso pessoal do barbeiro.
